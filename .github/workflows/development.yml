@@ -119,6 +119,20 @@ jobs:
         env:
           CONFIGS: ${{ needs.get-updated-apps.outputs.configs }}
         run: bash .github/scripts/static-code-ansible-lint.sh
+  static-code-analysis-submodule:
+    name: Static code analysis - submodule pointer
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    needs: approve-workflow-job
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          allow-unsafe-pr-checkout: true
+      - name: Check linode_helpers pointer
+        run: python3 .github/scripts/static-code-submodule-check.py
   deployment-job:
     name: App deployment and testing
     runs-on: ubuntu-latest
@@ -130,6 +144,7 @@ jobs:
       - static-code-analysis-shellcheck
       - static-code-analysis-yamllint
       - static-code-analysis-ansbible-lint
+      - static-code-analysis-submodule
     strategy:
       fail-fast: false
       matrix:
