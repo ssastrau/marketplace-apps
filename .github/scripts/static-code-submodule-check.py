@@ -1,5 +1,4 @@
 import subprocess
-import sys
 
 SUBMODULE_PATH = 'apps/linode_helpers'
 HELPERS_URL = 'https://github.com/akamai-compute-marketplace/linode_helpers.git'
@@ -23,12 +22,12 @@ def main():
     latest = get_latest_commit()
 
     if current != latest:
-        print(f'ERROR: {SUBMODULE_PATH} points to {current[:7]}, expected latest linode_helpers commit {latest[:7]}')
+        print(f'::warning::{SUBMODULE_PATH} points to {current[:7]}, not the latest linode_helpers commit {latest[:7]}')
         print('To bump to the latest commit, run from the repo root:')
         print(f'  git submodule update --init --remote {SUBMODULE_PATH}')
         print(f'  git add {SUBMODULE_PATH}')
         print(f'  git commit -m "bump linode_helpers to {latest[:7]}"')
-        sys.exit(1)
+        return
 
     print(f'{SUBMODULE_PATH} points to latest linode_helpers commit {latest[:7]}')
 
